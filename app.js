@@ -37,17 +37,25 @@ function wireCheckoutButtons() {
     const url = CHECKOUT_URLS[plan];
     if (url && !url.startsWith('#')) {
       btn.setAttribute('href', url);
-    } else {
-      btn.addEventListener('click', (e) => {
-        if (url && url.startsWith('#')) {
-          e.preventDefault();
-          const planLabel = plan === 'completo'
-            ? 'Plano Completo (36 Mapas + 4 Bônus · R$ 27,90)'
-            : 'Plano Essencial (36 Mapas Visuais · R$ 14,90)';
-          alert(`Checkout pronto para integrar!\n\nPlano selecionado: ${planLabel}\n\nConfigure sua URL em app.js -> CHECKOUT_URLS.${plan}`);
-        }
-      });
     }
+
+    btn.addEventListener('click', (e) => {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: plan === 'completo' ? 'Mapas Ciganos - Plano Completo' : 'Mapas Ciganos - Plano Essencial',
+          value: plan === 'completo' ? 27.90 : 14.90,
+          currency: 'BRL',
+        });
+      }
+
+      if (url && url.startsWith('#')) {
+        e.preventDefault();
+        const planLabel = plan === 'completo'
+          ? 'Plano Completo (36 Mapas + 4 Bônus · R$ 27,90)'
+          : 'Plano Essencial (36 Mapas Visuais · R$ 14,90)';
+        alert(`Checkout pronto para integrar!\n\nPlano selecionado: ${planLabel}\n\nConfigure sua URL em app.js -> CHECKOUT_URLS.${plan}`);
+      }
+    });
   });
 }
 
