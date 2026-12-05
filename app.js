@@ -3,8 +3,8 @@
    Substitua pelas URLs reais da sua plataforma (Kiwify, Cakto, Hotmart, etc.)
    ========================================================= */
 const CHECKOUT_URLS = {
-  essencial: '#checkout-essencial',
-  completo: '#checkout-completo',
+  essencial: 'https://pay.wiapy.com/6b136b2c37897eabec5fcae0',
+  completo: 'https://pay.wiapy.com/gYKxOGEV0v',
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -43,7 +43,7 @@ function wireCheckoutButtons() {
           e.preventDefault();
           const planLabel = plan === 'completo'
             ? 'Plano Completo (36 Mapas + 4 Bônus · R$ 27,90)'
-            : 'Plano Essencial (36 Mapas Visuais · R$ 17,90)';
+            : 'Plano Essencial (36 Mapas Visuais · R$ 14,90)';
           alert(`Checkout pronto para integrar!\n\nPlano selecionado: ${planLabel}\n\nConfigure sua URL em app.js -> CHECKOUT_URLS.${plan}`);
         }
       });
@@ -152,7 +152,7 @@ const INITIAL_COMMENTS = [
     initials: 'DS',
     color: '#1e6b52',
     badge: 'Plano Completo',
-    text: 'Comprei o Completo porque por R$ 10 a mais não faz sentido nenhum pegar só o essencial. Só as 36 lâminas visuais no celular já salvam na hora de tirar dúvida rápida durante uma consulta, e o guia das 12 tiragens por objetivo é ouro puro.',
+    text: 'Comprei o Completo porque por R$ 13 a mais não faz sentido nenhum pegar só o essencial. Só as 36 lâminas visuais no celular já salvam na hora de tirar dúvida rápida durante uma consulta, e o guia das 12 tiragens por objetivo é ouro puro.',
     time: 'há 7 h',
     timestamp: 70,
     likes: 27,
