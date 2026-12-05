@@ -3,8 +3,8 @@
    Substitua pelas URLs reais da sua plataforma (Kiwify, Cakto, Hotmart, etc.)
    ========================================================= */
 const CHECKOUT_URLS = {
-  essencial: 'https://pay.wiapy.com/6b136b2c37897eabec5fcae0',
-  completo: 'https://pay.wiapy.com/gYKxOGEV0v',
+  essencial: 'https://pay.wiapy.com/gYKxOGEV0v',
+  completo: 'https://pay.wiapy.com/6b136b2c37897eabec5fcae0',
 };
 
 document.addEventListener('DOMContentLoaded', () => {
